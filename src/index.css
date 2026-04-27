@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-magenta-500: #d946ef;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-950: #083344;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-cyan-400 font-mono overflow-hidden;
+    background-image: radial-gradient(circle at 50% 50%, #1a0033 0%, #000000 100%);
+  }
+}
+
+@layer components {
+  .glitch-border {
+    @apply border border-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.5)];
+    position: relative;
+  }
+
+  .glitch-border::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    @apply border border-magenta-500 opacity-50;
+    animation: glitch-anim 2s infinite linear alternate;
+    pointer-events: none;
+  }
+
+  .crt-overlay {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 100;
+    background-size: 100% 4px, 3px 100%;
+    opacity: 0.15;
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 101;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 10s linear infinite;
+  }
+}
+
+@keyframes glitch-anim {
+  0% { clip-path: inset(80% 0 0 0); transform: translate(-2px, -2px); }
+  20% { clip-path: inset(20% 0 80% 0); transform: translate(2px, 2px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(-1px, 1px); }
+  60% { clip-path: inset(10% 0 70% 0); transform: translate(1px, -1px); }
+  80% { clip-path: inset(40% 0 40% 0); transform: translate(2px, -2px); }
+  100% { clip-path: inset(0 0 90% 0); transform: translate(-2px, 2px); }
+}
+
+@keyframes scanline {
+  0% { bottom: 100%; }
+  80% { bottom: 100%; }
+  100% { bottom: -100px; }
+}
+
+.text-glitch {
+  text-shadow: 2px 0 #ff00ff, -2px 0 #00ffff;
+  animation: text-pulse 1.5s infinite;
+}
+
+@keyframes text-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Magenta custom color since tailwind might not have it by default in all versions */
+.text-magenta-500 { color: #d946ef; }
+.border-magenta-500 { border-color: #d946ef; }
+.bg-magenta-500 { background-color: #d946ef; }
+
